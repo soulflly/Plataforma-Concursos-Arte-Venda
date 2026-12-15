@@ -575,8 +575,8 @@
       <button type="button" onclick="closeCheckoutModal()" aria-label="Fechar" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold hover:bg-stone-200 cursor-pointer">✕</button>
 
       <div id="checkout-form-view">
-        <div class="text-xs font-extrabold uppercase text-[#047857] mb-1">Checkout Seguro · Concursos Prof Arte</div>
-        <h3 class="text-lg font-black text-[#141414] mb-4">Finalize seu acesso imediato</h3>
+        <div class="text-xs font-extrabold uppercase text-[#047857] mb-1">Checkout Seguro Cakto · Concursos Prof Arte</div>
+        <h3 class="text-lg font-black text-[#141414] mb-4">Confirme seu pedido para pagar</h3>
 
         <div class="bg-[#F7F5EF] border border-stone-200 rounded-xl p-3.5 mb-4 text-xs sm:text-sm space-y-2">
           <div class="flex justify-between font-bold text-[#141414]">
@@ -588,43 +588,28 @@
             <span class="text-xs text-stone-700 flex-1">Adicionar <strong>Caixa Preta da História da Arte + PDF 2.000 Perguntas (Offline)</strong> (+ R$ 14,90)</span>
           </label>
           <div class="flex justify-between pt-2 border-t border-stone-200 font-black text-base text-[#141414]">
-            <span>Total a pagar:</span>
+            <span>Total do pedido:</span>
             <span id="checkout-total" class="text-[#047857]">R$ 29,90</span>
           </div>
         </div>
 
-        <form onsubmit="submitDemoCheckout(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Seu nome completo</label>
-            <input type="text" required placeholder="Ex.: Maria Clara Souza" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141414]" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Seu melhor e-mail (para receber o acesso)</label>
-            <input type="email" required placeholder="maria@email.com" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#141414]" />
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <label id="label-pay-pix" class="border-2 border-[#047857] bg-emerald-50 rounded-xl p-2.5 text-center cursor-pointer text-xs font-bold text-[#141414] transition">
-              <input type="radio" name="paymethod" value="pix" checked onchange="updatePayMethodStyle()" class="mr-1 accent-[#047857]" /> Pix (Na hora)
-            </label>
-            <label id="label-pay-card" class="border border-stone-200 rounded-xl p-2.5 text-center cursor-pointer text-xs font-bold text-stone-700 transition">
-              <input type="radio" name="paymethod" value="card" onchange="updatePayMethodStyle()" class="mr-1 accent-[#047857]" /> Cartão
-            </label>
-          </div>
-          <button type="submit" class="w-full bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md cursor-pointer mt-2">
-            Confirmar Acesso Agora 🔒
-          </button>
-        </form>
-      </div>
-
-      <div id="checkout-success-view" class="hidden text-center py-4">
-        <div class="text-4xl mb-2">🎉</div>
-        <h3 class="text-lg font-black text-[#141414] mb-2">Simulação de Pedido Concluída!</h3>
-        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
-          Este é o checkout de demonstração da página de vendas do <strong>Concursos Prof Arte</strong>. Ao publicar, conecte o botão ao seu link de pagamento (Hotmart, Kiwify ou Cakto) redirecionando para a plataforma após a compra.
+        <p class="text-xs text-stone-600 leading-relaxed mb-4">
+          Você será redirecionado para o ambiente 100% seguro da <strong>Cakto</strong> para preencher seu e-mail e finalizar via <strong>Pix (na hora)</strong> ou <strong>Cartão</strong>.
         </p>
-        <button type="button" onclick="closeCheckoutModal()" class="bg-[#141414] text-white font-bold text-sm px-5 py-2.5 rounded-xl cursor-pointer">
-          Voltar para a página
-        </button>
+
+        <a
+          href="https://pay.cakto.com.br/zosnhi2_1473659"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeCheckoutModal()"
+          class="w-full bg-[#047857] hover:bg-[#065f46] text-white font-extrabold text-sm sm:text-base py-4 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition"
+        >
+          <span>Confirmar Acesso Agora 🔒</span>
+        </a>
+
+        <p class="text-center text-[11px] text-stone-500 mt-3">
+          🛡️ Garantia incondicional de 7 dias · Acesso vitalício
+        </p>
       </div>
     </div>
   </div>
@@ -767,23 +752,8 @@
       if (stickyPrice) stickyPrice.textContent = formatted;
     }
 
-    function updatePayMethodStyle() {
-      const selected = document.querySelector('input[name="paymethod"]:checked')?.value || 'pix';
-      const pixLabel = document.getElementById('label-pay-pix');
-      const cardLabel = document.getElementById('label-pay-card');
-      const activeCls = 'border-2 border-[#047857] bg-emerald-50 rounded-xl p-2.5 text-center cursor-pointer text-xs font-bold text-[#141414] transition';
-      const idleCls = 'border border-stone-200 rounded-xl p-2.5 text-center cursor-pointer text-xs font-bold text-stone-700 transition';
-      if (pixLabel && cardLabel) {
-        pixLabel.className = selected === 'pix' ? activeCls : idleCls;
-        cardLabel.className = selected === 'card' ? activeCls : idleCls;
-      }
-    }
-
     function openCheckoutModal() {
-      document.getElementById('checkout-form-view').classList.remove('hidden');
-      document.getElementById('checkout-success-view').classList.add('hidden');
       updateCheckoutTotal();
-      updatePayMethodStyle();
       const modal = document.getElementById('checkout-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -802,11 +772,6 @@
         closeCheckoutModal();
       }
     });
-    function submitDemoCheckout(e) {
-      e.preventDefault();
-      document.getElementById('checkout-form-view').classList.add('hidden');
-      document.getElementById('checkout-success-view').classList.remove('hidden');
-    }
   </script>
 </body>
 </html>
