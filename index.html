@@ -54,6 +54,7 @@
     details summary::-webkit-details-marker { display: none; }
     details[open] summary .faq-chevron { transform: rotate(180deg); }
   </style>
+<script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async></script>
 </head>
 <body>
 
@@ -286,15 +287,15 @@
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#141414] bg-[#EAB308]/40 px-2.5 py-0.5 rounded-full">
             Opcional no checkout
           </span>
-          <span class="text-sm font-black text-[#141414]">+ R$ 14,90</span>
+          <span class="text-sm font-black text-[#141414]">+ R$ 29,90</span>
         </div>
-        <h3 class="font-extrabold text-base text-[#141414]">Quer a Caixa Preta da História da Arte + PDF com 2.000 Perguntas?</h3>
+        <h3 class="font-extrabold text-base text-[#141414]">Quer a Caixa Preta da História da Arte + PDF com 1.060 Questões (1.000 + 60 de Teoria)?</h3>
         <p class="text-xs sm:text-sm text-stone-700 mt-1 mb-3">
-          Leve a <strong>Caixa Preta da História da Arte</strong> junto com o <strong>PDF com 2.000 Perguntas sobre Artes</strong> para estudar offline no celular, tablet ou impresso.
+          Leve a <strong>Caixa Preta da História da Arte</strong> junto com o <strong>PDF com 1.060 Questões (1.000 + 60 de Teoria)</strong> para estudar offline no celular, tablet ou impresso.
         </p>
         <label class="flex items-center gap-2.5 cursor-pointer select-none bg-white border border-stone-300 rounded-xl p-3">
           <input type="checkbox" id="page-bump-checkbox" onchange="syncBumpFromPage()" class="w-5 h-5 accent-[#047857] rounded cursor-pointer" />
-          <span class="text-xs sm:text-sm font-bold text-[#141414]">Sim, quero adicionar a Caixa Preta da História da Arte + PDF com 2.000 Perguntas (+ R$ 14,90)</span>
+          <span class="text-xs sm:text-sm font-bold text-[#141414]">Sim, quero adicionar a Caixa Preta da História da Arte + PDF com 1.060 Questões (1.000 + 60 de Teoria) (+ R$ 29,90)</span>
         </label>
       </div>
     </section>
@@ -585,12 +586,16 @@
           </div>
           <label class="flex items-start gap-2 pt-2 border-t border-stone-200 cursor-pointer">
             <input type="checkbox" id="modal-bump-checkbox" onchange="updateCheckoutTotal()" class="w-4 h-4 mt-0.5 accent-[#047857] cursor-pointer" />
-            <span class="text-xs text-stone-700 flex-1">Adicionar <strong>Caixa Preta da História da Arte + PDF 2.000 Perguntas (Offline)</strong> (+ R$ 14,90)</span>
+            <span class="text-xs text-stone-700 flex-1">Adicionar <strong>Caixa Preta da História da Arte + PDF 1.060 Questões (1.000 + 60 de Teoria) (Offline)</strong> (+ R$ 29,90)</span>
           </label>
           <div class="flex justify-between pt-2 border-t border-stone-200 font-black text-base text-[#141414]">
             <span>Total do pedido:</span>
             <span id="checkout-total" class="text-[#047857]">R$ 29,90</span>
           </div>
+        </div>
+
+        <div id="bump-cakto-notice" class="hidden bg-[#FEF9C3] border border-[#EAB308] rounded-xl p-3 mb-3 text-xs text-[#141414] leading-relaxed">
+          <strong>Importante:</strong> na tela de checkout da <strong>Cakto</strong>, lembre-se de ativar/marcar novamente o adicional da <strong>Caixa Preta da História da Arte + PDF 1.060 Questões (+ R$ 29,90)</strong> para incluí-lo no pagamento.
         </div>
 
         <p class="text-xs text-stone-600 leading-relaxed mb-4">
@@ -745,11 +750,13 @@
     function updateCheckoutTotal() {
       const hasBump = document.getElementById('modal-bump-checkbox').checked;
       document.getElementById('page-bump-checkbox').checked = hasBump;
-      const total = hasBump ? 44.80 : 29.90;
+      const total = hasBump ? 59.80 : 29.90;
       const formatted = 'R$ ' + total.toFixed(2).replace('.', ',');
       document.getElementById('checkout-total').textContent = formatted;
       const stickyPrice = document.getElementById('sticky-bar-price');
       if (stickyPrice) stickyPrice.textContent = formatted;
+      const bumpNotice = document.getElementById('bump-cakto-notice');
+      if (bumpNotice) bumpNotice.classList.toggle('hidden', !hasBump);
     }
 
     function openCheckoutModal() {
